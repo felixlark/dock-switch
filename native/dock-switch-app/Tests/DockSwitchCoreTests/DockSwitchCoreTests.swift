@@ -401,7 +401,7 @@ final class DockSwitchCoreTests: XCTestCase {
         let smartShadow = LauncherShortcutRules.launcherItem(for: "F3")
         XCTAssertEqual(smartShadow?.name, "SmartShadow")
         XCTAssertEqual(smartShadow?.key, "F3")
-        XCTAssertEqual(smartShadow?.placement, "side_left_fill")
+        XCTAssertEqual(smartShadow?.placement, "side_right_fill")
         XCTAssertEqual(smartShadow?.openPath, "/Applications/SmartShadow.app")
 
         let codex = LauncherShortcutRules.launcherItem(for: "LEFT_SHIFT")

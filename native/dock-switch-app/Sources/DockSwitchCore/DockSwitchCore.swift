@@ -577,7 +577,7 @@ public enum LauncherRules {
         case "codex":
             return ("Codex", "LEFT_SHIFT", "L⇧", "external_fill", nil)
         case "smartshadow":
-            return ("SmartShadow", "F3", "F3", "side_left_fill", "/Applications/SmartShadow.app")
+            return ("SmartShadow", "F3", "F3", "side_right_fill", "/Applications/SmartShadow.app")
         case "claude":
             return ("Claude", "RIGHT_SHIFT", "R⇧", "side_right_fill", "/Applications/Claude.app")
         default:

@@ -50,8 +50,8 @@ test("specialLauncherItemForName labels fixed Dock apps with synced key names", 
         name: "SmartShadow",
         key: "F3",
         icon: "F3",
-        screen: "side_left",
-        placement: "side_left_fill",
+        screen: "side_right",
+        placement: "side_right_fill",
         open_path: "/Applications/SmartShadow.app"
     });
     assert.deepEqual(specialLauncherItemForName("Claude.app"), {

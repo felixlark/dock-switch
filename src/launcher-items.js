@@ -35,8 +35,8 @@ var SPECIAL_LAUNCHER_ITEMS = Object.freeze({
         name: "SmartShadow",
         key: "F3",
         icon: "F3",
-        screen: "side_left",
-        placement: "side_left_fill",
+        screen: "side_right",
+        placement: "side_right_fill",
         open_path: "/Applications/SmartShadow.app"
     }),
     claude: Object.freeze({

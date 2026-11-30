@@ -27,6 +27,63 @@ struct SettingsStoreChecks {
         store.update(rowID: "WorkBuddy", key: "")
         store.save()
         precondition(store.rows[0].key == "2" && store.rows[0].screen == "side_right")
-        print("Settings save/reload/re-save, clear key, numeric collision passed")
+
+        let builtInFrame = NSRect(x: 0, y: 74, width: 1512, height: 875)
+        let displays = [
+            SettingsDisplay(
+                displayID: 3,
+                isBuiltIn: false,
+                runtimeIdentity: "external-display",
+                frame: NSRect(x: 1954, y: 982, width: 2048, height: 1152),
+                visibleFrame: NSRect(x: 1954, y: 982, width: 2048, height: 1122)
+            ),
+            SettingsDisplay(
+                displayID: 1,
+                isBuiltIn: true,
+                runtimeIdentity: "built-in-display",
+                frame: NSRect(x: 0, y: 0, width: 1512, height: 982),
+                visibleFrame: builtInFrame
+            )
+        ]
+        let selected = SettingsPresentation.builtInDisplay(in: displays)
+        precondition(selected?.runtimeIdentity == "built-in-display")
+        precondition(selected?.visibleFrame == builtInFrame)
+
+        var activationCount = 0
+        let coordinator = SettingsWindowCoordinator(
+            displayProvider: { displays },
+            activateApp: { activationCount += 1 }
+        )
+        let window = FakeSettingsWindow(frame: NSRect(x: 40, y: 40, width: 840, height: 560))
+        coordinator.present()
+        coordinator.register(window)
+        coordinator.register(window)
+        coordinator.present()
+        precondition(coordinator.window === window)
+        precondition(coordinator.acceptedWindowRegistrations == 1)
+        precondition(window.appliedFrames == [builtInFrame, builtInFrame])
+        precondition(window.bringToFrontCount == 2)
+        precondition(activationCount == 2)
+
+        print("Settings save/reload/re-save, clear key, numeric collision, built-in placement and window reuse passed")
+    }
+}
+
+private final class FakeSettingsWindow: SettingsWindowHandle {
+    var frame: NSRect
+    private(set) var appliedFrames: [NSRect] = []
+    private(set) var bringToFrontCount = 0
+
+    init(frame: NSRect) {
+        self.frame = frame
+    }
+
+    func applyFrame(_ frame: NSRect) {
+        self.frame = frame
+        appliedFrames.append(frame)
+    }
+
+    func bringToFront() {
+        bringToFrontCount += 1
     }
 }

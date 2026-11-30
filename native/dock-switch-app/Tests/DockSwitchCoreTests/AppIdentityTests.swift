@@ -12,5 +12,7 @@ final class AppIdentityTests: XCTestCase {
         XCTAssertEqual(identity.dataNamespace, "org.example.launcher")
         XCTAssertEqual(identity.notification("settingsChanged").rawValue,
             "org.example.launcher.settingsChanged")
+        XCTAssertEqual(identity.settingsPresentationNotification.rawValue,
+            "org.example.launcher.settings.present")
     }
 }

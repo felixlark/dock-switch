@@ -65,7 +65,8 @@ Delivery entry
 --------------
 
 For this native macOS utility, give the installed app path
-``/Applications/dock-switch.app`` and the menu-bar entry ``Show Launcher`` in
+``/Applications/dock-switch.app``, the menu-bar left-click entry
+``Dock Switch Settings``, and the right-click menu entry ``Show Launcher`` in
 the receipt. It requires no account login; macOS permissions are a separate
 boundary. This utility has no hosted web UI. The public
 `verification guide <https://github.com/felixlark/dock-switch/blob/main/docs/shortcut-verification.rst>`_

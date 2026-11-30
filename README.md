@@ -14,6 +14,10 @@ See the [Sphinx documentation](docs/index.rst) and the [shortcut verification gu
 
 ## Settings app
 
+Click the dock-switch menu-bar icon to open **Dock Switch Settings** directly on
+the built-in display, maximized to that display's current work area. Right-click
+the icon for the launcher menu with **Show Launcher** and **Quit**.
+
 Screen and placement preferences can be saved without assigning a launcher key.
 These apps continue to use automatically allocated numeric keys, which avoid
 explicit numeric assignments. Reopening Settings retains the saved placement.

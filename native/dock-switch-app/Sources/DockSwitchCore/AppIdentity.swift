@@ -17,6 +17,10 @@ public struct AppIdentity: Equatable {
         Notification.Name("\(dataNamespace).\(suffix)")
     }
 
+    public var settingsPresentationNotification: Notification.Name {
+        notification("settings.present")
+    }
+
     public static func settingsBundleIdentifier(in bundle: Bundle) -> String? {
         guard let url = bundle.resourceURL?.appendingPathComponent("DockSwitchSettings.app") else { return nil }
         return Bundle(url: url)?.bundleIdentifier

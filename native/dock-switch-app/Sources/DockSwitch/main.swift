@@ -28,6 +28,19 @@ final class DockSwitchApp: NSObject, NSApplicationDelegate {
     private var controlServer: ControlServer?
     private var gokit5SerialListener: Gokit5SerialListener?
     private var statusItem: NSStatusItem?
+    private var statusItemMenu: NSMenu?
+    private var statusItemRightClickMonitor: Any?
+    private lazy var statusItemInteraction = StatusItemInteraction(
+        showLauncher: { [weak self] in
+            _ = self?.showLauncher()
+        },
+        openSettings: { [weak self] in
+            self?.openSettings()
+        },
+        quit: {
+            NSApp.terminate(nil)
+        }
+    )
     private var hotKeyRef: EventHotKeyRef?
     private var eventHandler: EventHandlerRef?
     private var overlayPanel: OverlayPanel?
@@ -60,6 +73,10 @@ final class DockSwitchApp: NSObject, NSApplicationDelegate {
         hideLauncher()
         if let hotKeyRef { UnregisterEventHotKey(hotKeyRef) }
         if let eventHandler { RemoveEventHandler(eventHandler) }
+        if let statusItemRightClickMonitor {
+            NSEvent.removeMonitor(statusItemRightClickMonitor)
+            self.statusItemRightClickMonitor = nil
+        }
         gokit5SerialListener?.stop()
         controlServer?.stop()
         mouseFeedbackPresenter.close()
@@ -80,33 +97,76 @@ final class DockSwitchApp: NSObject, NSApplicationDelegate {
             statusItem?.button?.toolTip = StatusItemIconPolicy.accessibilityLabel
             statusItem?.button?.setAccessibilityLabel(StatusItemIconPolicy.accessibilityLabel)
         }
-        let menu = NSMenu()
-        menu.addItem(NSMenuItem(title: "Show Launcher", action: #selector(showLauncherMenu), keyEquivalent: ""))
-        menu.addItem(NSMenuItem(title: "Settings...", action: #selector(openSettings), keyEquivalent: ","))
-        menu.addItem(.separator())
-        menu.addItem(NSMenuItem(title: "Quit", action: #selector(quit), keyEquivalent: "q"))
-        statusItem?.menu = menu
+        statusItem?.button?.target = statusItemInteraction
+        statusItem?.button?.action = #selector(StatusItemInteraction.handlePrimaryClick(_:))
+        statusItem?.button?.sendAction(on: [.leftMouseUp])
+        statusItemMenu = statusItemInteraction.makeMenu()
+        statusItemRightClickMonitor = NSEvent.addLocalMonitorForEvents(matching: [.rightMouseDown]) { [weak self] event in
+            guard let self else { return event }
+            return self.showStatusItemMenu(for: event) ? nil : event
+        }
     }
 
-    @objc private func showLauncherMenu() {
-        _ = showLauncher()
+    private func showStatusItemMenu(for event: NSEvent) -> Bool {
+        guard let button = statusItem?.button,
+              let menu = statusItemMenu,
+              event.window?.windowNumber == button.window?.windowNumber else {
+            return false
+        }
+        let location = button.convert(event.locationInWindow, from: nil)
+        guard button.bounds.contains(location) else { return false }
+        menu.popUp(
+            positioning: nil,
+            at: NSPoint(x: 0, y: button.bounds.height + 4),
+            in: button
+        )
+        return true
     }
 
     @objc private func openSettings() {
-        let candidates = [
+        guard let url = [
             Bundle.main.resourceURL?.appendingPathComponent("DockSwitchSettings.app"),
             Bundle.main.bundleURL.deletingLastPathComponent().appendingPathComponent("Resources/DockSwitchSettings.app"),
             URL(fileURLWithPath: "/Applications/dock-switch.app/Contents/Resources/DockSwitchSettings.app")
-        ].compactMap { $0 }
-        if let url = candidates.first(where: { FileManager.default.fileExists(atPath: $0.path) }) {
-            NSWorkspace.shared.openApplication(at: url, configuration: NSWorkspace.OpenConfiguration()) { _, error in
-                if let error { NSLog("dock-switch: failed to open settings: \(error.localizedDescription)") }
+        ].compactMap({ $0 }).first(where: { FileManager.default.fileExists(atPath: $0.path) }) else {
+            NSLog("dock-switch: settings app bundle was not found")
+            return
+        }
+
+        let settingsBundleIdentifier = Bundle(url: url)?.bundleIdentifier
+        let runningSettings = settingsBundleIdentifier.map {
+            NSRunningApplication.runningApplications(withBundleIdentifier: $0)
+        } ?? []
+
+        switch SettingsLaunchPolicy.plan(runningInstances: runningSettings.count) {
+        case .activateExisting:
+            if let app = runningSettings.first {
+                if app.isHidden { _ = app.unhide() }
+                _ = app.activate(options: [.activateIgnoringOtherApps])
+            }
+            postSettingsPresentationRequest()
+        case .launch:
+            let configuration = NSWorkspace.OpenConfiguration()
+            configuration.activates = true
+            configuration.createsNewApplicationInstance = false
+            NSWorkspace.shared.openApplication(at: url, configuration: configuration) { [weak self] app, error in
+                if let error {
+                    NSLog("dock-switch: failed to open settings: \(error.localizedDescription)")
+                    return
+                }
+                if app?.isHidden == true { _ = app?.unhide() }
+                DispatchQueue.main.async {
+                    self?.postSettingsPresentationRequest()
+                }
             }
         }
     }
 
-    @objc private func quit() {
-        NSApp.terminate(nil)
+    private func postSettingsPresentationRequest() {
+        DistributedNotificationCenter.default().post(
+            name: AppIdentity.current.settingsPresentationNotification,
+            object: nil
+        )
     }
 
     private func startControlServer() {

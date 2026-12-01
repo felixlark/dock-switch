@@ -7,7 +7,7 @@
 - 主管收到交办或巡办事件后，先读原 Issue、评论及关联 PR，核对负责人、写入者、暂停、待答和未知操作；未知操作先对账。每项实现复用或绑定唯一主 Issue 和专员，双向记录 Issue URL 与 thread ID，读回标题 `专员 #<Issue编号>｜<具体事项>`。
 - 同一 checkout、安装现场和验收窗口各由唯一写入者操作。专员将候选版本、测试和实际入口验收结果写回原 Issue；主管按原需求核对证据，记录验收结论或具体未验项。
 - 目标与重要取舍由用户同 **ChatGPT 办公室**主管（Bot）／专员议定；本项目正式任务与跨组织公文通过 GitHub Issue／PR 流转，项目组内部在已授权范围使用 A2A。
-- 共用制度以 [Cabinet/TEAM.md](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md) 为正本，版本校验见[同步规范](https://github.com/smart-shadow/Cabinet/blob/main/organization/source-sync.md)。本仓 `AGENTS.md` 保留当前项目专业边界和执行方法。
+- 共用制度以 [Cabinet/TEAM.md](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md) 为正本，版本校验见[六、制度与跨端同步](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md#六制度与跨端同步)和[12.4 制度与跨端同步](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md#124-制度与跨端同步)。本仓 `AGENTS.md` 保留当前项目专业边界和执行方法。
 
 ## Repo Scope
 

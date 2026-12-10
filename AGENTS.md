@@ -15,6 +15,13 @@
 - 共用制度以 [Cabinet/TEAM.md](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md) 为正本，版本校验见[六、制度与跨端同步](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md#六制度与跨端同步)和[12.4 制度与跨端同步](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md#124-制度与跨端同步)。本仓 `AGENTS.md` 保留当前项目专业边界和执行方法。
 - 主管分派与专员直接接单都按事项从 [Cabinet 十部门入口速查](https://github.com/smart-shadow/Cabinet/blob/main/data/department-skill-catalog.md#十部门入口速查)选择部门英文名入口 Skill；工程沿 `Development → professional-engineering-baseline → 按影响面选叶 Skill`。Skill 只提供方法、边界和检查，不改变岗位、授权、审批、writer、发布、设备或验收权限；需要部门另行接办时沿目标唯一 Issue。
 
+## iOS 真机测试入口
+
+- 若本仓出现 iOS／iPadOS 真机任务，按 [Cabinet TEAM §7「iOS 真机测试入口」](https://github.com/smart-shadow/Cabinet/blob/b7cae285900c6a9c07f1cf4f7843539d0b6ba06c/TEAM.md#L291-L297)执行：真实 iPhone／iPad 的调试和验收只使用 Ghosthand Skill／CLI 的截图、设备端 OCR、点击、滑动、输入和日志能力；禁止 XCUITest、XCUIAutomation、Appium／WDA 或其他 UI Automation。
+- Simulator 上的 Swift Testing、单元／集成测试和必要的语义 UI 测试可用，但只能证明 Simulator 覆盖范围，不能替代真机证据。
+- Ghosthand 不可用、设备未连接或签名／配对失败时按工具故障记录阻点、影响和恢复条件，禁止回退 UI Automation。
+- 真机证据至少记录 Ghosthand 版本、实际设备与 OS、构建号、目标旅程、关键截图／OCR、操作结果和未验项；只安装 Ghosthand、只收到通知或只改文档不记 `adopted`，首个适用任务完成后回写实际采用证据。
+
 ## Repo Scope
 
 - Owner/escalation: repository maintainer for local display/window launcher behavior.

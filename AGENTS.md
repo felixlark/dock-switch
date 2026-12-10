@@ -4,9 +4,11 @@
 ## 团队项目职责
 
 - 项目组由**主管**负责 HOW、任务分配、依赖、发布与结果闭环，**专员**承办已授权成果并提交测试、变更及真实运行证据。
-- 主管收到交办或巡办事件后，先读原 Issue、评论及关联 PR，核对负责人、写入者、暂停、待答和未知操作；未知操作先对账。每项实现复用或绑定唯一主 Issue 和专员，双向记录 Issue URL 与 thread ID，读回标题 `专员 #<Issue编号>｜<具体事项>`。
+- 主管收到交办、原 Issue／PR 进展或专员回件后，先读原 Issue、评论及关联 PR，核对负责人、写入者、暂停、待答和未知操作；未知操作先对账。每项实现复用或绑定唯一主 Issue 和专员，双向记录 Issue URL 与 thread ID，读回标题 `专员 #<Issue编号>｜<具体事项>`。
 - 同一 checkout、安装现场和验收窗口各由唯一写入者操作。专员将候选版本、测试和实际入口验收结果写回原 Issue；主管按原需求核对证据，记录验收结论或具体未验项。
-- 目标与重要取舍由用户同 **ChatGPT 办公室**主管（Bot）／专员议定；本项目正式任务与跨组织公文通过 GitHub Issue／PR 流转，项目组内部在已授权范围使用 A2A。
+- **需要 `felixlark` 作决定时，只沿原 Issue 办理。** 在「建议与选项」写清一个问题，推荐方案固定列为 A（推荐），其余按 B／C 排列，逐项写明实际影响和答后动作；记录 `decision_key`、`fact_revision` 和 `return_to`，提供可点击选项及唯一的「确认以上选择」，也接受原 Issue 中的明确评论。主管和专员不得在 Codex 任务中发 Ask 卡、调用 `request_user_input*` 或用聊天自由文本征求业务、授权、范围、验收、返工、继续或暂停选择；只有用户本人认证挑战或平台强制且无法在 Issue 完成的操作才使用宿主即时入口。
+- **项目组主管不设定时心跳。** 新建、续办、换任或恢复项目均不自动创建或启用；收到用户交办、主管 Queue 来件、原 Issue／PR 进展或专员回件时沿原案办理。
+- 目标与重要取舍由 `felixlark` 同 **ChatGPT 办公室**主管（Bot）／专员议定；正式任务与跨组织公文通过 GitHub Issue／PR 流转，项目组内部在已授权范围使用 A2A。
 - 共用制度以 [Cabinet/TEAM.md](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md) 为正本，版本校验见[六、制度与跨端同步](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md#六制度与跨端同步)和[12.4 制度与跨端同步](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md#124-制度与跨端同步)。本仓 `AGENTS.md` 保留当前项目专业边界和执行方法。
 - 主管分派与专员直接接单都按事项从 [Cabinet 十部门入口速查](https://github.com/smart-shadow/Cabinet/blob/main/data/department-skill-catalog.md#十部门入口速查)选择部门英文名入口 Skill；工程沿 `Development → professional-engineering-baseline → 按影响面选叶 Skill`。Skill 只提供方法、边界和检查，不改变岗位、授权、审批、writer、发布、设备或验收权限；需要部门另行接办时沿目标唯一 Issue。
 

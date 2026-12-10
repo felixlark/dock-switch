@@ -15,6 +15,11 @@
 - 共用制度以 [Cabinet/TEAM.md](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md) 为正本，版本校验见[六、制度与跨端同步](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md#六制度与跨端同步)和[12.4 制度与跨端同步](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md#124-制度与跨端同步)。本仓 `AGENTS.md` 保留当前项目专业边界和执行方法。
 - 主管分派与专员直接接单都按事项从 [Cabinet 十部门入口速查](https://github.com/smart-shadow/Cabinet/blob/main/data/department-skill-catalog.md#十部门入口速查)选择部门英文名入口 Skill；工程沿 `Development → professional-engineering-baseline → 按影响面选叶 Skill`。Skill 只提供方法、边界和检查，不改变岗位、授权、审批、writer、发布、设备或验收权限；需要部门另行接办时沿目标唯一 Issue。
 
+## A2A/1 与 Issue 正文
+
+- **A2A/1 机读尾。** 新 A2A 消息使用单行 `A2A/1 ` JSON，作为消息最后一条非空行，固定句紧贴上一行，不等待 `reply=later` 或生成 ACK。正式派工、完成回件、卡点和结案必须有 `issue`；`block` 另带 `blocker`；旧 `A2A|do|...` 尾巴继续可读，不批量改写历史。
+- **Issue 正文。** 普通 Issue 按顺序且只使用四个三级标题：`### 原始消息`、`### 已完成`、`### 缺口与堵点`、`### 建议与选项`；`### 已完成` 只保留该固定标题，不加长标题，也不得出现第五段。`Todo` 决策卡保留「用户意图／拟定方案／待决选项」三块模板；现有 Issue 在下一次正文更新时迁移，不批量重写。
+
 ## iOS 真机测试入口
 
 - 若本仓出现 iOS／iPadOS 真机任务，按 [Cabinet TEAM §7「iOS 真机测试入口」](https://github.com/smart-shadow/Cabinet/blob/b7cae285900c6a9c07f1cf4f7843539d0b6ba06c/TEAM.md#L291-L297)执行：真实 iPhone／iPad 的调试和验收只使用 Ghosthand Skill／CLI 的截图、设备端 OCR、点击、滑动、输入和日志能力；禁止 XCUITest、XCUIAutomation、Appium／WDA 或其他 UI Automation。

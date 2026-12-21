@@ -314,7 +314,7 @@ test("Fn+F5 uses the unified SmartShadow command entry without opening a second 
 test("F3 opens the SmartShadow main window with internal fill", () => {
     assert.match(
         SMARTSHADOW_MAIN_COMMAND,
-        /place --app SmartShadow --placement internal_fill/
+        /place --pid "\$PID" --placement internal_fill/
     );
     assert.equal(SMARTSHADOW_MAIN_COMMAND.includes("--open-codex"), false);
 });
@@ -329,4 +329,53 @@ test("F6 opens the ChatGPT Chrome Web app with right fill and no cycle command",
         /place --pid "\$PID" --placement side_right_fill/
     );
     assert.equal(F6_CHATGPT_WEB_COMMAND.includes(" cycle "), false);
+});
+
+test("F3 waits for the installed app and retries a missing window with a fresh PID", {
+    skip: process.platform !== "darwin"
+}, () => {
+    const { spawnSync } = require("node:child_process");
+    const fs = require("node:fs");
+    const dir = fs.mkdtempSync(require("node:path").join(require("node:os").tmpdir(), "f3-"));
+    try {
+        // Exercise the generated shell including its quoting, without opening a real window.
+        const fixture = (name, script) => {
+            const file = dir + "/" + name;
+            fs.writeFileSync(file, "#!/bin/sh\n" + script, { mode: 0o755 });
+            return file;
+        };
+        const open = fixture("open", 'echo "open $1"');
+        const ps = fixture("ps", `
+            echo '100 /other/SmartShadow.app/Contents/MacOS/SmartShadow'
+            echo '101 /Applications/SmartShadow.app/Contents/MacOS/SmartShadowRemoteGateway'
+            if [ ! -f started ]; then touch started; exit 0; fi
+            if [ -f tried ]; then pid=303; else pid=202; fi
+            echo "$pid /Applications/SmartShadow.app/Contents/MacOS/SmartShadow"
+        `);
+        const node = fixture("node", 'shift; echo "$*"; touch tried; [ "$3" = 303 ]');
+        const command = SMARTSHADOW_MAIN_COMMAND
+            .replace("/usr/bin/open", '"' + open + '"')
+            .replace("/bin/ps", '"' + ps + '"')
+            .replace("/opt/homebrew/bin/node", '"' + node + '"')
+            .replace("/Applications/dock-switch.app/Contents/Resources/app/bin/dock-switch-cli.js", '"' + node + '"')
+            .replace("'-lc'", "'-fc'");
+        assert.doesNotMatch(command, /\/usr\/bin\/open|\/opt\/homebrew\/bin\/node|dock-switch-cli\.js/);
+        const run = seconds => spawnSync("/bin/sh", ["-c", command], {
+            cwd: dir, encoding: "utf8",
+            env: { ...process.env, DOCK_SWITCH_SMARTSHADOW_WAIT_SECONDS: String(seconds) }
+        });
+        const failed = run(0);
+        assert.equal(failed.status, 1);
+        assert.equal(failed.stdout.trim(), "open /Applications/SmartShadow.app");
+        fs.unlinkSync(dir + "/started");
+        const result = run(10);
+        assert.equal(result.status, 0, result.stderr);
+        assert.deepEqual(result.stdout.trim().split("\n"), [
+            "open /Applications/SmartShadow.app",
+            "place --pid 202 --placement internal_fill",
+            "place --pid 303 --placement internal_fill"
+        ]);
+    } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+    }
 });

@@ -40,8 +40,19 @@ const SMARTSHADOW_MAIN_COMMAND = shellCommand([
     [
         "NODE=/opt/homebrew/bin/node",
         "CLI=/Applications/dock-switch.app/Contents/Resources/app/bin/dock-switch-cli.js",
-        "[[ -x \"$NODE\" && -f \"$CLI\" ]] && \"$NODE\" \"$CLI\" place --app SmartShadow --placement internal_fill >/dev/null 2>&1 &"
-    ].join("; ")
+        'APP="/Applications/SmartShadow.app"',
+        '[[ -x "$NODE" && -f "$CLI" ]] || exit 1',
+        '/usr/bin/open "$APP" || exit 1',
+        // Opening is asynchronous. Resolve the installed executable on every attempt,
+        // including when the process exists before its first AX window is ready.
+        'deadline=$((SECONDS + ${DOCK_SWITCH_SMARTSHADOW_WAIT_SECONDS:-10}))',
+        'while true; do',
+        `    PID=$(/bin/ps -awwxo pid=,comm= | /usr/bin/awk -v exe="$APP/Contents/MacOS/SmartShadow" '$2 == exe && NF == 2 { print $1; exit }')`,
+        '    if [[ -n "$PID" ]] && "$NODE" "$CLI" place --pid "$PID" --placement internal_fill; then exit 0; fi',
+        '    (( SECONDS < deadline )) || exit 1',
+        '    /bin/sleep 0.1',
+        'done'
+    ].join("\n")
 ]);
 
 function fromKeyCode(keyCode) {

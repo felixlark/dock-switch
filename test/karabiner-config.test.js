@@ -311,10 +311,10 @@ test("Fn+F5 uses the unified SmartShadow command entry without opening a second 
     assert.equal(CODEX_OPEN_COMMAND, "'/Applications/SmartShadow.app/Contents/MacOS/SmartShadowManager' '--open-codex'");
 });
 
-test("F6 opens the SmartShadow main window with internal fill", () => {
+test("F6 opens the SmartShadow main window with right fill", () => {
     assert.match(
         SMARTSHADOW_MAIN_COMMAND,
-        /place --pid "\$PID" --placement internal_fill/
+        /place --pid "\$PID" --placement side_right_fill/
     );
     assert.equal(SMARTSHADOW_MAIN_COMMAND.includes("--open-codex"), false);
 });
@@ -372,8 +372,8 @@ test("F6 waits for the installed app and retries a missing window with a fresh P
         assert.equal(result.status, 0, result.stderr);
         assert.deepEqual(result.stdout.trim().split("\n"), [
             "open /Applications/SmartShadow.app",
-            "place --pid 202 --placement internal_fill",
-            "place --pid 303 --placement internal_fill"
+            "place --pid 202 --placement side_right_fill",
+            "place --pid 303 --placement side_right_fill"
         ]);
     } finally {
         fs.rmSync(dir, { recursive: true, force: true });

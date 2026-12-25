@@ -1,28 +1,22 @@
 # Dock-Switch Runbook
 
+每个可独立验收的新目标各开一条短 Issue，绑定一名新专员。不得向旧案追加新目标。原验收范围内的补证、退修与收尾沿原案办理。保留既有授权、暂停和唯一写入权，不经主管中转。
+
 ## 岗位分工
 
-- **主管** 每轮在新会话中核对本仓看板、原案进展、待决事项和验收证据。核输入法切换和桌面实测。 简报标明变化、风险和原案链接。保留暂停与原承办人，历史会话仅供查证。
 - **专员** 在原案授权范围办理具体任务，核实交付结果，记录证据、未验项和阻塞。共享现场由一人写入。
-
 
 **交付与验收**　核实际目标和切换后的状态，区分软件请求与硬件反馈。
 
-主管说明目标、交付物、验收场景、授权边界和原承办人，复用仍有效的证据。专员自主选择方法，遇到失败先查因、修正并复验，回报实测结果和未验项。主管对照原需求验收，只退回有具体影响的问题。保留原写入权和暂停状态。 涉及历史办公室岗位的条款按现行团队规则办理，不再向已撤销岗位派工。
-
 ## 团队项目职责
 
-- 项目组由**主管**负责 HOW、任务分配、依赖、发布与结果闭环，**专员**承办已授权成果并提交测试、变更及真实运行证据。
-- 主管收到交办、原 Issue／PR 进展或专员回件后，先读原 Issue、评论及关联 PR，核对负责人、写入者、暂停、待答和未知操作；未知操作先对账。每项实现复用或绑定唯一主 Issue 和专员，双向记录 Issue URL 与 thread ID，读回标题 `专员 #<Issue编号>｜<具体事项>`。
-- **交办后立即返回。** 主管完成唯一原 Issue 写入并读回、按接收方角色完成投递并读回回执（主管用 Queue，专员用官方直投）后，立即结束本轮；不在同一回合等待 ACK、消费、开工、实施、构建、安装、发布、设备验收或最终完成，也不继续巡办、轮询、催办或处理本批其他待办。跨部门普通协商只以 Queue 入队并读回回执为完成，不等待回复。本轮未处理项留到下一次正式触发或原案事件，实际后续由原 Issue／PR、专员回件或既有正式触发续办。
-- **A2A 按接收方角色分流。** 发给主管的消息一律使用 Codex Queue，省略 `--resume`，不打断主管当前回合；发给专员的消息一律使用宿主官方直投入口（`send_message_to_thread` 或 Steer／Send now），允许打断，禁止改用 Queue。跨组织正式交办只发目标组织主管，不直发目标组织专员。本组织主管对已绑定专员的首次派工、同事项续派、推进、结案和收尾均直投；A2A 必须带原 Issue 链接，并完整复述同版目标、交付物、验收、授权边界和返回要求。
-- **主管—专员双写闭环。** 主管派工先写清并读回唯一 Issue 的目标、来源、授权、交付物、验收条件、责任人、唯一 writer、暂停／待答和下一动作，再直投已绑定专员；Issue 或 A2A 任一侧缺失、读回失败或内容冲突，不称正式派工。专员完成一轮、形成固定候选或需主管验收／决定时，先把结果、证据、PR／commit head、测试、未验项和 next action 回写并读回原 Issue／PR，再通过 Queue 通知主管，正文带原 Issue／PR 链接、阶段、head、证据摘要、待办／unknown 和所需动作。不得用心跳、巡检或自动提醒替代完成回件；Issue／PR 是事实正本，A2A 只负责唤醒和交接。
-- 同一 checkout、安装现场和验收窗口各由唯一写入者操作。专员将候选版本、测试和实际入口验收结果写回原 Issue；主管按原需求核对证据，记录验收结论或具体未验项。
-- **需要 `felixlark` 作决定时，只沿原 Issue 办理。** 在「建议与选项」写清一个问题，推荐方案固定列为 A（推荐），其余按 B／C 排列，逐项写明实际影响和答后动作；记录 `decision_key`、`fact_revision` 和 `return_to`，提供可点击选项及唯一的「确认以上选择」，也接受原 Issue 中的明确评论。主管和专员不得在 Codex 任务中发 Ask 卡、调用 `request_user_input*` 或用聊天自由文本征求业务、授权、范围、验收、返工、继续或暂停选择；只有用户本人认证挑战或平台强制且无法在 Issue 完成的操作才使用宿主即时入口。
-- **项目组主管不设定时心跳。** 新建、续办、换任或恢复项目均不自动创建或启用；收到用户交办、主管 Queue 来件、原 Issue／PR 进展或专员回件时沿原案办理。
-- 目标与重要取舍由 `felixlark` 同 **ChatGPT 办公室**主管（Bot）／专员议定；正式任务与跨组织公文通过 GitHub Issue／PR 流转，项目组内部在已授权范围使用 A2A。
+- 承办专员收到交办、原 Issue／PR 进展或专员回件后，先读原 Issue、评论及关联 PR，核对负责人、写入者、暂停、待答和未知操作；未知操作先对账。每个独立目标绑定新 Issue 和新专员，双向记录 Issue URL 与 thread ID，读回标题 `专员 #<Issue编号>｜<具体事项>`。
+- **投递与回执** 核准收件专员后直接投递，读回目标线程和投递结果。每项投递读回后继续本次其余目标，全部取得回执或登记阻塞后统一回报。入队不证明消费或开工。实际后续由原 Issue／PR、专员回件或既有正式触发续办。
+- 同一 checkout、安装现场和验收窗口各由唯一写入者操作。专员将候选版本、测试和实际入口验收结果写回原 Issue；秘书按原需求核对证据，记录验收结论或具体未验项。
+- **需要 `felixlark` 作决定时，只沿原 Issue 办理。** 在「建议与选项」写清一个问题，推荐方案固定列为 A（推荐），其余按 B／C 排列，逐项写明实际影响和答后动作；记录 `decision_key`、`fact_revision` 和 `return_to`，提供可点击选项及唯一的「确认以上选择」，也接受原 Issue 中的明确评论。专员不得在 Codex 任务中发 Ask 卡、调用 `request_user_input*` 或用聊天自由文本征求业务、授权、范围、验收、返工、继续或暂停选择；只有用户本人认证挑战或平台强制且无法在 Issue 完成的操作才使用宿主即时入口。
+- 目标与重要取舍由 `felixlark` 同 **ChatGPT 办公室**秘书按用户决定办理；正式任务与跨组织公文通过 GitHub Issue／PR 流转，项目组内部在已授权范围使用 A2A。
 - 共用制度以 [Cabinet/TEAM.md](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md) 为正本，版本校验见[六、制度与跨端同步](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md#六制度与跨端同步)和[12.4 制度与跨端同步](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md#124-制度与跨端同步)。本仓 `AGENTS.md` 保留当前项目专业边界和执行方法。
-- 主管分派与专员直接接单都按事项从 [Cabinet 十部门入口速查](https://github.com/smart-shadow/Cabinet/blob/main/data/department-skill-catalog.md#十部门入口速查)选择部门英文名入口 Skill；工程沿 `Development → professional-engineering-baseline → 按影响面选叶 Skill`。Skill 只提供方法、边界和检查，不改变岗位、授权、审批、writer、发布、设备或验收权限；需要部门另行接办时沿目标唯一 Issue。
+Skill 只提供方法、边界和检查，不改变岗位、授权、审批、writer、发布、设备或验收权限；需要部门另行接办时沿目标唯一 Issue。
 
 ## A2A/1 与 Issue 正文
 
@@ -126,3 +120,7 @@
 ### Pre-merge review (English translation)
 
 For work authorized for delivery, the result owner completes proportionate checks, commits and pushes, opens the PR, merges it, installs or deploys to the established environment, and verifies the real user workflow without another approval between stages. The owner completes any necessary review and resolves material findings; a particular cloud review provider is not a default waiting gate. Wait for personal acceptance only when the user explicitly requires it. Fix failed checks and actual defects; retain explicit pauses and authorization boundaries for unrelated sensitive actions.
+
+在原案授权范围内，核输入法切换和桌面实测。
+
+向秘书回报原案链接、阶段、候选版本、证据、待办和 unknown，读回送达结果。只有用户本人认证挑战或平台强制且无法在原案完成的操作才用即时入口。答复或写入未知时沿原号查账，不作默认选择。

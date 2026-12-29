@@ -13,7 +13,7 @@
 - 承办专员收到交办、原 Issue／PR 进展或专员回件后，先读原 Issue、评论及关联 PR，核对负责人、写入者、暂停、待答和未知操作；未知操作先对账。每个独立目标绑定新 Issue 和新专员，双向记录 Issue URL 与 thread ID，读回标题 `专员 #<Issue编号>｜<具体事项>`。
 - **投递与回执** 核准收件专员后直接投递，读回目标线程和投递结果。每项投递读回后继续本次其余目标，全部取得回执或登记阻塞后统一回报。入队不证明消费或开工。实际后续由原 Issue／PR、专员回件或既有正式触发续办。
 - 同一 checkout、安装现场和验收窗口各由唯一写入者操作。专员将候选版本、测试和实际入口验收结果写回原 Issue；秘书按原需求核对证据，记录验收结论或具体未验项。
-- **需要 `felixlark` 作决定时，只沿原 Issue 办理。** 在「建议与选项」写清一个问题，推荐方案固定列为 A（推荐），其余按 B／C 排列，逐项写明实际影响和答后动作；记录 `decision_key`、`fact_revision` 和 `return_to`，提供可点击选项及唯一的「确认以上选择」，也接受原 Issue 中的明确评论。专员不得在 Codex 任务中发 Ask 卡、调用 `request_user_input*` 或用聊天自由文本征求业务、授权、范围、验收、返工、继续或暂停选择；只有用户本人认证挑战或平台强制且无法在 Issue 完成的操作才使用宿主即时入口。
+- 需用户决定时，由秘书核原案、原生状态和同版评审，在 Chat 原会话逐案发卡，真实答复只回写一次。专员不在任务线程请示，不在 Issue 正文设投票控件。同案同阶段同版本不重复请示，保留决定键、事实版本和原回件地址，未答或未知不代选、不重放。本人认证及平台强制操作按原授权边界办理。
 - 目标与重要取舍由 `felixlark` 同 **ChatGPT 办公室**秘书按用户决定办理；正式任务与跨组织公文通过 GitHub Issue／PR 流转，项目组内部在已授权范围使用 A2A。
 - 共用制度以 [Cabinet/TEAM.md](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md) 为正本，版本校验见[六、制度与跨端同步](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md#六制度与跨端同步)和[12.4 制度与跨端同步](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md#124-制度与跨端同步)。本仓 `AGENTS.md` 保留当前项目专业边界和执行方法。
 Skill 只提供方法、边界和检查，不改变岗位、授权、审批、writer、发布、设备或验收权限；需要部门另行接办时沿目标唯一 Issue。
@@ -124,3 +124,5 @@ For work authorized for delivery, the result owner completes proportionate check
 在原案授权范围内，核输入法切换和桌面实测。
 
 向秘书回报原案链接、阶段、候选版本、证据、待办和 unknown，读回送达结果。只有用户本人认证挑战或平台强制且无法在原案完成的操作才用即时入口。答复或写入未知时沿原号查账，不作默认选择。
+
+仅在 SmartShadow 自然巡检时，先读 [TEAM.md 现行巡检条款](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md#a40-巡检与秘书逐案接办)及本根 AGENTS.md，再读本根[主管巡检点.md](主管巡检点.md)最新版，逐项执行并记录版本、结果和缺口。

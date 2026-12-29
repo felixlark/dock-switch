@@ -12,7 +12,7 @@
 
 - 承办专员收到交办、原 Issue／PR 进展或专员回件后，先读原 Issue、评论及关联 PR，核对负责人、写入者、暂停、待答和未知操作；未知操作先对账。每个独立目标绑定新 Issue 和新专员，双向记录 Issue URL 与 thread ID，读回标题 `专员 #<Issue编号>｜<具体事项>`。
 - **投递与回执** 核准收件专员后直接投递，读回目标线程和投递结果。每项投递读回后继续本次其余目标，全部取得回执或登记阻塞后统一回报。入队不证明消费或开工。实际后续由原 Issue／PR、专员回件或既有正式触发续办。
-- 同一 checkout、安装现场和验收窗口各由唯一写入者操作。专员将候选版本、测试和实际入口验收结果写回原 Issue；秘书按原需求核对证据，记录验收结论或具体未验项。
+- 仅互斥同一可变资源的冲突写入和必要读回。专员将候选版本、测试和实际入口验收结果写回原 Issue；秘书按原需求核对证据，记录验收结论或具体未验项。
 - 需用户决定时，由秘书核原案、原生状态和同版评审，在 Chat 原会话逐案发卡，真实答复只回写一次。专员不在任务线程请示，不在 Issue 正文设投票控件。同案同阶段同版本不重复请示，保留决定键、事实版本和原回件地址，未答或未知不代选、不重放。本人认证及平台强制操作按原授权边界办理。
 - 目标与重要取舍由 `felixlark` 同 **ChatGPT 办公室**秘书按用户决定办理；正式任务与跨组织公文通过 GitHub Issue／PR 流转，项目组内部在已授权范围使用 A2A。
 - 共用制度以 [Cabinet/TEAM.md](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md) 为正本，版本校验见[六、制度与跨端同步](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md#六制度与跨端同步)和[12.4 制度与跨端同步](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md#124-制度与跨端同步)。本仓 `AGENTS.md` 保留当前项目专业边界和执行方法。
@@ -90,8 +90,7 @@ Skill 只提供方法、边界和检查，不改变岗位、授权、审批、wr
 
 ## Development Workflow
 
-- Follow the global `~/.codex/AGENTS.md` and the workspace development workflow: work in the canonical checkout with one writer and do not create new worktrees.
-- Use a task branch in the canonical checkout only when the task needs one; do not create manual worktree directories.
+- Follow [TEAM section 7](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md#七工程来源与风险控制). Use an isolated Codex worktree and a short branch per feature. Reconcile overlapping changes in the original PR and verify both behaviors.
 - Put reusable build caches and DerivedData in `~/Library/Caches/<project-id>/`, runtime state, data, tool repositories and active releases in `~/Library/Application Support/<project-id>/`, logs in `~/Library/Logs/<project-id>/`, and human-facing documents in `~/Documents/<mainline>/<project>/` (do not write anything new to `~/Local`; retain transition symlinks only and delete it once empty), and one-run scratch in a directory created by `mktemp -d` under `$TMPDIR`, removed after use; pass output paths explicitly.
 - Preserve existing dirty checkouts. Inspect `git status --short` before editing, and do not stash, commit, remove, migrate or clean user changes and pre-existing residue unless explicitly asked with an exact scope.
 - Existing worktrees and other pre-existing noncompliant residue stay read-only unless the user explicitly requests an exact cleanup or migration scope.

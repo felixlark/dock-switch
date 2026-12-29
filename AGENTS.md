@@ -1,33 +1,14 @@
 # Dock-Switch Runbook
 
-每个可独立验收的新目标各开一条短 Issue，绑定一名新专员。不得向旧案追加新目标。原验收范围内的补证、退修与收尾沿原案办理。保留既有授权、暂停和唯一写入权。
+按[团队接单规则](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md#直接交办准入与执行身份绑定)核原案、授权和暂停。独立新目标一案一名新专员，补证退修沿原案。秘书直连专员，决定与成果按原案 C1–C5 读回。跨线程按[角色矩阵](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md#a2a-角色矩阵)优先原生 Queue，忙碌或未知必须排队，仅确认空闲可直接启动。
 
-## 岗位分工
+按事项查[九部门入口速查](https://github.com/smart-shadow/Cabinet/blob/main/data/department-skill-catalog.md#九部门入口速查)。工程从 Development 进入，实施前读 professional-engineering-baseline，再按需加载 GSE。各功能独立使用 Codex Worktree 和 PR，仅互斥实际冲突写入。保留在途改动，未知先对账，按授权交付并实测。
 
-- **专员** 在原案授权范围办理具体任务，核实交付结果，记录证据、未验项和阻塞。共享现场由一人写入。
+涉及 iPhone／iPad 真机时，先读[真机测试与证据](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md#ios-真机测试入口)。只用 Ghosthand，故障不回退 UI 自动化，模拟器不替代真机。
+
+本项目是 macOS 工具。
 
 **交付与验收**　核实际目标和切换后的状态，区分软件请求与硬件反馈。
-
-## 团队项目职责
-
-- 承办专员收到交办、原 Issue／PR 进展或专员回件后，先读原 Issue、评论及关联 PR，核对负责人、写入者、暂停、待答和未知操作；未知操作先对账。每个独立目标绑定新 Issue 和新专员，双向记录 Issue URL 与 thread ID，读回标题 `专员 #<Issue编号>｜<具体事项>`。
-- **投递与回执** 核准收件专员后直接投递，读回目标线程和投递结果。每项投递读回后继续本次其余目标，全部取得回执或登记阻塞后统一回报。入队不证明消费或开工。实际后续由原 Issue／PR、专员回件或既有正式触发续办。
-- 仅互斥同一可变资源的冲突写入和必要读回。专员将候选版本、测试和实际入口验收结果写回原 Issue；秘书按原需求核对证据，记录验收结论或具体未验项。
-- 需用户决定时，由秘书核原案、原生状态和同版评审，在 Chat 原会话逐案发卡，真实答复只回写一次。专员不在任务线程请示，不在 Issue 正文设投票控件。同案同阶段同版本不重复请示，保留决定键、事实版本和原回件地址，未答或未知不代选、不重放。本人认证及平台强制操作按原授权边界办理。
-- 目标与重要取舍由 `felixlark` 同 **ChatGPT 办公室**秘书按用户决定办理；正式任务与跨组织公文通过 GitHub Issue／PR 流转，项目组内部在已授权范围使用 A2A。
-- 共用制度以 [Cabinet/TEAM.md](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md) 为正本，版本校验见[六、制度与跨端同步](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md#六制度与跨端同步)和[12.4 制度与跨端同步](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md#124-制度与跨端同步)。本仓 `AGENTS.md` 保留当前项目专业边界和执行方法。
-Skill 只提供方法、边界和检查，不改变岗位、授权、审批、writer、发布、设备或验收权限；需要部门另行接办时沿目标唯一 Issue。
-
-## A2A/1 与 Issue 正文
-
-按全局团队操作细则 §1.4、§5.2 及 Cabinet 当前模板执行，用户简报与跨线程回件分开。
-
-## iOS 真机测试入口
-
-- 若本仓出现 iOS／iPadOS 真机任务，按 [Cabinet TEAM §7「iOS 真机测试入口」](https://github.com/smart-shadow/Cabinet/blob/b7cae285900c6a9c07f1cf4f7843539d0b6ba06c/TEAM.md#L291-L297)执行：真实 iPhone／iPad 的调试和验收只使用 Ghosthand Skill／CLI 的截图、设备端 OCR、点击、滑动、输入和日志能力；禁止 XCUITest、XCUIAutomation、Appium／WDA 或其他 UI Automation。
-- Simulator 上的 Swift Testing、单元／集成测试和必要的语义 UI 测试可用，但只能证明 Simulator 覆盖范围，不能替代真机证据。
-- Ghosthand 不可用、设备未连接或签名／配对失败时按工具故障记录阻点、影响和恢复条件，禁止回退 UI Automation。
-- 真机证据至少记录 Ghosthand 版本、实际设备与 OS、构建号、目标旅程、关键截图／OCR、操作结果和未验项；只安装 Ghosthand、只收到通知或只改文档不记 `adopted`，首个适用任务完成后回写实际采用证据。
 
 ## Repo Scope
 
@@ -106,19 +87,6 @@ Skill 只提供方法、边界和检查，不改变岗位、授权、审批、wr
 
 1. 新增或调小任何上限、槽位、名额、闸门、门槛、退避（包括并发数、负载准入、超时退避等）时，PR 正文须单列「新增限制」一节，写明位置、默认值和依据。此类改动不得绕过 PR 直接进入 main。
 2. 资源类参数默认不限、只观测；确需限制时须通过显式配置开启，不得在代码中写死最大值。外部硬限制（如外部接口限流、部署锁）须在注释中写明来源。
-
-### Limit-change rules (English translation)
-
-1. When adding or lowering any limit, slot count, quota, gate, threshold, or backoff (including concurrency, load admission, and timeout backoff), the PR body must include a separate “新增限制” (New limits) section stating the location, default value, and rationale. Such changes must not bypass a PR to enter main directly.
-2. Resource parameters default to unlimited operation with observation only. Any necessary limit must be enabled through explicit configuration; do not hard-code maximum values. Comments must cite the source of external hard limits, such as external API rate limits or deployment locks.
-
-## 合并前评审
-
-已进入开发交付的事项，由原结果负责人连续完成相称检查、提交推送、开 PR、自动合并、既定环境安装／部署及真实交互验收，不再逐阶段等待人工批准。必要审查由负责人自动组织并处理实质问题，不以等待特定云评审渠道作为默认停顿点；仅在本人明确指定亲验时等待本人。测试失败或实际缺陷继续修复；任务外敏感动作和本人明确暂停仍按具体边界办理。
-
-### Pre-merge review (English translation)
-
-For work authorized for delivery, the result owner completes proportionate checks, commits and pushes, opens the PR, merges it, installs or deploys to the established environment, and verifies the real user workflow without another approval between stages. The owner completes any necessary review and resolves material findings; a particular cloud review provider is not a default waiting gate. Wait for personal acceptance only when the user explicitly requires it. Fix failed checks and actual defects; retain explicit pauses and authorization boundaries for unrelated sensitive actions.
 
 在原案授权范围内，核输入法切换和桌面实测。
 

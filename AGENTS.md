@@ -1,10 +1,10 @@
 # Dock-Switch Runbook
 
-按[团队接单规则](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md#直接交办准入与执行身份绑定)核原案、授权和暂停。独立新目标一案一名新专员，补证退修沿原案。秘书直连专员，决定与成果按原案 C1–C5 读回。跨线程按[角色矩阵](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md#a2a-角色矩阵)优先原生 Queue，忙碌或未知必须排队，仅确认空闲可直接启动。
+按[团队接单规则](https://github.com/felixlark/smart-shadow/blob/main/TEAM.md#直接交办准入与执行身份绑定)核原案、授权和暂停。独立新目标一案一名新专员，补证退修沿原案。秘书直连专员，决定与成果按原案 C1–C5 读回。跨线程按[角色矩阵](https://github.com/felixlark/smart-shadow/blob/main/TEAM.md#a2a-角色矩阵)优先原生 Queue，忙碌或未知必须排队，仅确认空闲可直接启动。
 
-按事项查[九部门入口速查](https://github.com/smart-shadow/Cabinet/blob/main/data/department-skill-catalog.md#九部门入口速查)。工程从 Development 进入，实施前读 professional-engineering-baseline，再按需加载 GSE。各功能独立使用 Codex Worktree 和 PR，仅互斥实际冲突写入。保留在途改动，未知先对账，按授权交付并实测。
+按事项查[九部门入口速查](https://github.com/felixlark/smart-shadow/blob/main/TEAM.md#项目组采用部门-skill)。工程从 Development 进入，实施前读 professional-engineering-baseline，再按需加载 GSE。各功能独立使用 Codex Worktree 和 PR，仅互斥实际冲突写入。保留在途改动，未知先对账，按授权交付并实测。
 
-涉及 iPhone／iPad 真机时，先读[真机测试与证据](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md#ios-真机测试入口)。真机操作只用 Ghosthand。发生故障时暂停受影响的操作，保留真机验收缺口。iOS UI 自动化仅限模拟器，模拟器结果单列，真机验收以真机实测为准。
+涉及 iPhone／iPad 真机时，先读[真机测试与证据](https://github.com/felixlark/smart-shadow/blob/main/TEAM.md#ios-真机测试入口)。真机操作只用 Ghosthand。发生故障时暂停受影响的操作，保留真机验收缺口。iOS UI 自动化仅限模拟器，模拟器结果单列，真机验收以真机实测为准。
 
 本项目是 macOS 工具。
 
@@ -71,7 +71,7 @@
 
 ## Development Workflow
 
-- Follow [TEAM section 7](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md#七工程来源与风险控制). Use an isolated Codex worktree and a short branch per feature. Reconcile overlapping changes in the original PR and verify both behaviors.
+- Follow [TEAM section 7](https://github.com/felixlark/smart-shadow/blob/main/TEAM.md#七工程来源与风险控制). Use an isolated Codex worktree and a short branch per feature. Reconcile overlapping changes in the original PR and verify both behaviors.
 - Put reusable build caches and DerivedData in `~/Library/Caches/<project-id>/`, runtime state, data, tool repositories and active releases in `~/Library/Application Support/<project-id>/`, logs in `~/Library/Logs/<project-id>/`, and human-facing documents in `~/Documents/<mainline>/<project>/` (do not write anything new to `~/Local`; retain transition symlinks only and delete it once empty), and one-run scratch in a directory created by `mktemp -d` under `$TMPDIR`, removed after use; pass output paths explicitly.
 - Preserve existing dirty checkouts. Inspect `git status --short` before editing, and do not stash, commit, remove, migrate or clean user changes and pre-existing residue unless explicitly asked with an exact scope.
 - Existing worktrees and other pre-existing noncompliant residue stay read-only unless the user explicitly requests an exact cleanup or migration scope.
@@ -92,4 +92,4 @@
 
 向交办来源回报原案链接、阶段、候选版本、证据、待办和 unknown，读回送达结果。只有用户本人认证挑战或平台强制且无法在原案完成的操作才用即时入口。答复或写入未知时沿原号查账，保留待核状态，选择以本人真实答复为准。
 
-SmartShadow 自然触发本组织巡检时，当轮主管按[主管巡检与上报条件](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md#a40-巡检与秘书逐案接办)履职，逐项核对本根[主管巡检点](主管巡检点.md)。
+SmartShadow 自然触发本组织巡检时，当轮主管按[主管巡检与上报条件](https://github.com/felixlark/smart-shadow/blob/main/TEAM.md#a40-巡检与秘书逐案接办)履职，逐项核对本根[主管巡检点](主管巡检点.md)。
